@@ -1,26 +1,37 @@
-# English-to-Yorùbá Numerical and Monetary Translation System
+# Yorùbá Number Translator (rule-based, English to Yorùbá)
 
-A rule-based web application that translates English numbers and Naira monetary expressions into Yorùbá.
+A PHP and MySQL web system that translates whole numbers (1 to 200) and naira amounts into Yorùbá
+and shows the rules it used. It runs locally on XAMPP.
 
-## Project Structure
+## Set-up on Windows (XAMPP)
 
-- `index.php`, `login.php`, `logout.php` — Entry point and session authentication flows
-- `translate.php`, `rules.php` — Translation endpoint and rule handling
-- `history.php`, `users.php`, `report.php`, `sheet.php` — Translation history, user management, reporting, and sheet views
-- `config.php`, `setup.php` — Application configuration and database/environment setup
-- `includes/` — Core modules (`translator.php`, `lexicon.php`, `db.php`, `auth.php`, `helpers.php`, `header.php`, `footer.php`)
-- `assets/` — Front-end styling (`style.css`) and client scripts (`app.js`)
-- `sql/schema.sql` — Database schema
-- `tests/` — Test cases (`test_cases.php`) and runner (`run_tests.php`)
-- `docs/` — Verification sheet (`verification_sheet.csv`) and screenshot checklist (`screenshot_checklist.md`)
+1. Install XAMPP from apachefriends.org. Open the XAMPP Control Panel and start **Apache** and **MySQL**
+   (both should turn green).
+2. Copy this whole folder to `C:\xampp\htdocs\yoruba-translator`.
+3. Open `http://localhost/phpmyadmin`, choose the **Import** tab, pick `sql\schema.sql`, and press **Import**.
+   This creates the database `yoruba_translator` with the tables `users`, `translations` and `rules`.
+4. Open `http://localhost/yoruba-translator/setup.php` once. It creates three starter accounts. Then delete `setup.php`.
+5. Open `http://localhost/yoruba-translator/` and sign in.
 
-## Local Setup (PHP + MySQL)
+| Role | Username | Password |
+| --- | --- | --- |
+| Administrator | admin | Admin@123 |
+| Lecturer | lecturer1 | Lecturer@123 |
+| Student | student1 | Student@123 |
 
-1. Place the project folder inside your local web server root (for example, `htdocs` in XAMPP).
-2. Import `sql/schema.sql` into your MySQL database.
-3. Update database connection settings in `config.php` (and run `setup.php` if needed).
-4. Open the application in your browser via your local server URL (such as `http://localhost/yoruba-translator/`).
+Change these passwords on the Manage users page.
 
-## Notes on Hosting
-- **GitHub Repository:** Stores the source code, SQL schema, tests, and documentation.
-- **GitHub Pages:** Hosts static files (HTML/CSS/JS) only and does not execute `.php` server scripts or connect to MySQL. To run `login.php` and database features live online, deploy to a PHP/MySQL hosting provider.
+## Run the tests
+
+Open Command Prompt in the project folder and run:
+
+    C:\xampp\php\php.exe tests\run_tests.php
+
+## Folder guide
+
+- `config.php` database settings
+- `includes/` engine (`translator.php`), word list (`lexicon.php`), database, login and layout files
+- `*.php` in the main folder: one file per screen
+- `sql/schema.sql` tables and the fifteen rules
+- `tests/` test cases and runner
+- `docs/verification_sheet.csv` all 200 numbers for a fluent Yorùbá speaker to check
